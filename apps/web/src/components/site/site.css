@@ -104,13 +104,10 @@ body:has(.hm) { background: var(--pd-color-bg-canvas); }
   .hero { position: relative; min-height: 880px; padding: 180px var(--right) 0 var(--edge); margin-top: 0; }
   .hero .col { margin-left: 0; margin-top: 48px; }
   .hero .obj { position: absolute; right: var(--right); top: 340px; width: 440px; }
-  .hero .obj-controls { max-width: 420px; }
   .obj-stage { position: relative; aspect-ratio: 1; touch-action: pan-y; cursor: grab; border-radius: var(--pd-radius-panel); }
   .obj-stage.is-drag { cursor: grabbing; }
   .obj-stage svg, .obj-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .obj-stage .is-off, .obj-stage [hidden], .obj-controls[hidden] { display: none; }
-  .obj-controls { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
-  .obj-controls .pd-button { padding: 0 10px; }
+  .obj-stage .is-off, .obj-stage [hidden] { display: none; }
 }
 
 /* live dropzone fragment (data-ui: its own dashed border is the real drop target) */
@@ -225,7 +222,6 @@ body:has(.hm) { background: var(--pd-color-bg-canvas); }
   .hm .sdk-row { margin-top: 64px; }
   .hm .pr-est { margin-left: var(--edge); }
   .hm .pr-plans { margin-left: calc(var(--edge) - 28px); }
-  .hm .obj-controls { max-width: 100%; }
 }
 @media (max-width: 640px) {
   .hm { --edge: 24px; --right: 24px; --gap: 96px; }

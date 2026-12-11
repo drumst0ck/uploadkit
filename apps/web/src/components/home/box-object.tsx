@@ -2,18 +2,12 @@
 
 // The one object on the page: an open box, drawn as a white wireframe the visitor turns.
 // Server markup is a static SVG projection. On mount a 2D canvas replaces it (no WebGL),
-// and it redraws only on input: drag, arrow keys or the buttons. Nothing rotates by itself.
+// and it redraws only on input: drag or arrow keys. Nothing rotates by itself.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { BOX_HOME, boxGeometry, projectBox } from './box-geometry'
 
 const SIZE = 440
-const TURNS = {
-  left: [-0.3, 0],
-  right: [0.3, 0],
-  up: [0, 0.2],
-  down: [0, -0.2],
-} as const
 const KEYS: Record<string, readonly [number, number]> = {
   ArrowLeft: [-0.2, 0],
   ArrowRight: [0.2, 0],
@@ -75,7 +69,7 @@ export function BoxObject() {
   useEffect(() => {
     const cv = canvasRef.current
     const stage = stageRef.current
-    if (!cv || !stage || !cv.getContext('2d')) return // keep the static SVG and hide the controls
+    if (!cv || !stage || !cv.getContext('2d')) return // keep the static SVG
     setLive(true)
     draw()
     const ro = new ResizeObserver(() => draw())
@@ -101,10 +95,6 @@ export function BoxObject() {
     drag.current = null
     setDragging(false)
   }
-  const reset = () => {
-    view.current = { ...BOX_HOME }
-    request()
-  }
 
   return (
     <figure className="obj">
@@ -113,7 +103,7 @@ export function BoxObject() {
         className={`obj-stage${dragging ? ' is-drag' : ''}`}
         tabIndex={0}
         role="img"
-        aria-label="A wireframe open box with a file sheet dropping into it. Drag it, use the arrow keys, or use the buttons below to turn it."
+        aria-label="A wireframe open box with a file sheet dropping into it. Drag it or use the arrow keys to turn it."
         onKeyDown={onKey}
         onPointerDown={(e) => {
           drag.current = { x: e.clientX, y: e.clientY }
@@ -139,16 +129,6 @@ export function BoxObject() {
           ))}
         </svg>
         <canvas ref={canvasRef} hidden={!live} />
-      </div>
-      <div className="obj-controls" role="group" aria-label="Turn the object" hidden={!live}>
-        {(Object.keys(TURNS) as (keyof typeof TURNS)[]).map((k) => (
-          <button key={k} type="button" className="pd-button pd-button--ghost" onClick={() => turn(TURNS[k][0], TURNS[k][1])}>
-            {k === 'up' ? 'Tilt up' : k === 'down' ? 'Tilt down' : `Turn ${k}`}
-          </button>
-        ))}
-        <button type="button" className="pd-button pd-button--ghost" onClick={reset}>
-          Reset
-        </button>
       </div>
       <p className="sr" aria-live="polite">
         {readout}
