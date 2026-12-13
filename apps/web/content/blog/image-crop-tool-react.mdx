@@ -344,7 +344,7 @@ async function exportCrop() {
   canvas.width = sw
   canvas.height = sh
   const ctx = canvas.getContext('2d')!
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh)
+  ctx.drawImage(img, -sx, -sy)
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
@@ -357,6 +357,8 @@ async function exportCrop() {
   onCrop(blob)
 }
 ```
+
+The canvas is already the size of the crop. Moving the photo left and up lets the canvas edges clip it. In Playwright WebKit, selecting a source rectangle directly can crop the wrong corner of a JPEG with EXIF orientation. To check, crop the top left of [the mirrored photo in this test set](https://purejsimage.com/exif-orientation-test/#compare). You should see the yellow sun.
 
 Three things worth noting:
 
