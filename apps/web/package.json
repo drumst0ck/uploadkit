@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@sentry/nextjs": "10.78.0",
     "@uploadkitdev/react": "workspace:*",
     "@uploadkitdev/shared": "workspace:*",
     "@uploadkitdev/ui": "workspace:*",
