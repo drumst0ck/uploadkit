@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import { securityHeaders } from './security-headers';
 
 const nextConfig: NextConfig = {
@@ -9,4 +10,9 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@uploadkitdev/ui', '@uploadkitdev/react', '@uploadkitdev/core', '@uploadkitdev/shared'],
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  silent: true,
+  telemetry: false,
+  release: { create: false },
+  sourcemaps: { disable: true },
+});

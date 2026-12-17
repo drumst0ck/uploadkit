@@ -21,14 +21,34 @@ const X_HOSTS = [
 // GA4 Google signals and Ads conversion beacons.
 const GOOGLE_ADS_HOSTS = ['https://www.google.com', 'https://www.googleadservices.com'];
 
+function sentryConnectSource(): string | undefined {
+  const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN?.trim();
+  if (!dsn) return undefined;
+  try {
+    const url = new URL(dsn);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return undefined;
+    return url.origin;
+  } catch {
+    return undefined;
+  }
+}
+
 export function buildCsp(isDev = false): string {
+  const sentryConnect = sentryConnectSource();
   const directives: Record<string, string[]> = {
     'default-src': ["'self'"],
     'script-src': ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : []), ...GOOGLE_HOSTS, ...GOOGLE_ADS_HOSTS, ...X_HOSTS],
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': ["'self'", 'data:', 'blob:', 'https:'],
     'font-src': ["'self'", 'data:'],
-    'connect-src': ["'self'", 'https://api.uploadkit.dev', ...GOOGLE_HOSTS, ...GOOGLE_ADS_HOSTS, ...X_HOSTS],
+    'connect-src': [
+      "'self'",
+      'https://api.uploadkit.dev',
+      ...(sentryConnect ? [sentryConnect] : []),
+      ...GOOGLE_HOSTS,
+      ...GOOGLE_ADS_HOSTS,
+      ...X_HOSTS,
+    ],
     'frame-src': ['https://www.googletagmanager.com'],
     'media-src': ["'self'", 'https:', 'blob:'],
     'object-src': ["'none'"],

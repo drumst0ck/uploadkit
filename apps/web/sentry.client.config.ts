@@ -1,0 +1,17 @@
+import * as Sentry from '@sentry/nextjs';
+import { resolveSentryConfig } from '@uploadkitdev/shared';
+
+const config = resolveSentryConfig({
+  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  environment: process.env.NODE_ENV,
+  tracesSampleRate: process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE,
+});
+
+if (config.enabled) {
+  Sentry.init({
+    dsn: config.dsn,
+    environment: config.environment,
+    tracesSampleRate: config.tracesSampleRate,
+    sendDefaultPii: false,
+  });
+}
