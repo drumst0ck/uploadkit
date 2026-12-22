@@ -48,3 +48,22 @@ describe('resolveSentryConfig', () => {
     expect(resolveSentryConfig({ environment: '   ' }).environment).toBe('development');
   });
 });
+
+describe('resolveSentryDataCollection', () => {
+  it('disables automatic PII and request data collection by default', async () => {
+    const { resolveSentryDataCollection } = await import('../src/sentry');
+    expect(resolveSentryDataCollection()).toEqual({
+      userInfo: false,
+      cookies: false,
+      httpHeaders: false,
+      httpBodies: [],
+      urlQueryParams: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      stackFrameVariables: false,
+    });
+  });
+});

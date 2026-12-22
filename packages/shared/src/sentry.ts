@@ -46,3 +46,26 @@ export function resolveSentryConfig(input: SentryConfigInput = {}): SentryRuntim
     tracesSampleRate: enabled ? parseTracesSampleRate(input.tracesSampleRate) : 0,
   };
 }
+
+/**
+ * v11 replaced `sendDefaultPii: false` with explicit `dataCollection` flags.
+ * Keep automatic PII and request data collection off while still capturing
+ * errors and stack traces.
+ */
+export function resolveSentryDataCollection() {
+  return {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: false,
+    httpBodies: [] as Array<
+      'incomingRequest' | 'outgoingRequest' | 'incomingResponse' | 'outgoingResponse'
+    >,
+    urlQueryParams: false,
+    graphQL: { document: false, variables: false },
+    genAI: { inputs: false, outputs: false },
+    mcp: { inputs: false, outputs: false },
+    databaseQueryData: false,
+    queues: false,
+    stackFrameVariables: false,
+  };
+}

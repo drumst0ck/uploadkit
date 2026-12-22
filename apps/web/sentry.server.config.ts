@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
-import { resolveSentryConfig } from '@uploadkitdev/shared';
+import { resolveSentryConfig, resolveSentryDataCollection } from '@uploadkitdev/shared';
 
 const config = resolveSentryConfig({
   dsn: process.env.SENTRY_DSN ?? process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -12,6 +12,6 @@ if (config.enabled) {
     dsn: config.dsn,
     environment: config.environment,
     tracesSampleRate: config.tracesSampleRate,
-    sendDefaultPii: false,
+    dataCollection: resolveSentryDataCollection(),
   });
 }

@@ -3,6 +3,11 @@ services:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
+      args:
+        SENTRY_URL: ${SENTRY_URL:-}
+        SENTRY_UPLOAD_ENABLED: ${SENTRY_AUTH_TOKEN:+true}
+      secrets:
+        - sentry_auth_token
     environment:
       - NODE_ENV=production
       - MONGODB_URI=mongodb://${MONGO_ROOT_USER:-root}:${MONGO_ROOT_PASSWORD}@mongodb:27017/uploadkit?authSource=admin
@@ -44,6 +49,10 @@ services:
       dockerfile: apps/dashboard/Dockerfile
       args:
         NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+        SENTRY_URL: ${SENTRY_URL:-}
+        SENTRY_UPLOAD_ENABLED: ${SENTRY_AUTH_TOKEN:+true}
+      secrets:
+        - sentry_auth_token
     environment:
       - NODE_ENV=production
       - MONGODB_URI=mongodb://${MONGO_ROOT_USER:-root}:${MONGO_ROOT_PASSWORD}@mongodb:27017/uploadkit?authSource=admin
@@ -81,6 +90,10 @@ services:
       dockerfile: apps/web/Dockerfile
       args:
         NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
+        SENTRY_URL: ${SENTRY_URL:-}
+        SENTRY_UPLOAD_ENABLED: ${SENTRY_AUTH_TOKEN:+true}
+      secrets:
+        - sentry_auth_token
     environment:
       - NODE_ENV=production
       - SENTRY_DSN=${SENTRY_DSN:-}
@@ -152,3 +165,8 @@ services:
 volumes:
   mongodb_data:
   redis_data:
+
+secrets:
+  sentry_auth_token:
+    # Build-time only Sentry token with scope sourcemaps:write; never exposed at runtime.
+    environment: SENTRY_AUTH_TOKEN

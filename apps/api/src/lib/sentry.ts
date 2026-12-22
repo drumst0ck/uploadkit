@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
-import { resolveSentryConfig } from '@uploadkitdev/shared';
+import { resolveSentryConfig, resolveSentryDataCollection } from '@uploadkitdev/shared';
 
 export function initSentry(env: NodeJS.ProcessEnv = process.env): boolean {
   const config = resolveSentryConfig({
@@ -16,7 +16,7 @@ export function initSentry(env: NodeJS.ProcessEnv = process.env): boolean {
     dsn: config.dsn,
     environment: config.environment,
     tracesSampleRate: config.tracesSampleRate,
-    sendDefaultPii: false,
+    dataCollection: resolveSentryDataCollection(),
   });
 
   return true;
