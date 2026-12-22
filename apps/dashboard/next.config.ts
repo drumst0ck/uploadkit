@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { withSentryConfig } from '@sentry/nextjs/config';
+import { resolveSentryBuildOptions } from '@uploadkitdev/shared';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -14,9 +15,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  silent: true,
-  telemetry: false,
-  release: { create: false },
-  sourcemaps: { disable: true },
-});
+export default withSentryConfig(
+  nextConfig,
+  resolveSentryBuildOptions({ project: 'uploadkit' }),
+);

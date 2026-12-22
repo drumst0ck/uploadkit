@@ -10,9 +10,12 @@ RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
 WORKDIR /app
+ARG SENTRY_URL=
+ARG SENTRY_UPLOAD_ENABLED=
 COPY --from=deps /app/ ./
 COPY . .
-RUN pnpm turbo build --filter=@uploadkitdev/api
+RUN --mount=type=secret,id=sentry_auth_token,required=false \
+    sh -c 'echo "sentry-upload=${SENTRY_UPLOAD_ENABLED:-false}"; if [ -s /run/secrets/sentry_auth_token ]; then export SENTRY_AUTH_TOKEN="$(cat /run/secrets/sentry_auth_token)"; fi; pnpm turbo build --filter=@uploadkitdev/api'
 
 FROM node:22-alpine@sha256:fe4f6d74e20370acb04ad889077d14d0f64a9c8ea6a42bc60cddf1e844699914 AS runner
 WORKDIR /app

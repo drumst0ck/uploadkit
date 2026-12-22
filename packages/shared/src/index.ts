@@ -7,3 +7,4 @@ export * from './utils';
 export * from './billing';
 export * from './webhook-url';
 export * from './sentry';
+export * from './sentry-build';
