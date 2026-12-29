@@ -93,7 +93,7 @@
     "@uploadkitdev/shared": "workspace:*",
     "fastify": "5.8.5",
     "hono": "4.13.14",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "tsup": "8.5.1",
     "typescript": "6.0.2"
   }
